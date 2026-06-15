@@ -1,0 +1,51 @@
+### 1. GET - Listar todas las tareas
+GET http://localhost:3000/api/tareas
+
+###
+
+### 2. POST - Crear una nueva tarea
+POST http://localhost:3000/api/tareas
+Content-Type: application/json
+
+{
+    "titulo": "Hacer la entrega de la tarea",
+    "descripcion": "Subir el repositorio de Express a GitHub"
+}
+
+###
+
+### 3. PUT - Actualizar una tarea existente (Ej: Marcar ID 1 como completada)
+PUT http://localhost:3000/api/tareas/1
+Content-Type: application/json
+
+{
+    "completada": true
+}
+
+###
+
+### 4. DELETE - Eliminar una tarea (Ej: Eliminar ID 2)
+DELETE http://localhost:3000/api/tareas/2
+
+### 5. PROBAR ERROR 400 - Intentar crear tarea sin título
+POST http://localhost:3000/api/tareas
+Content-Type: application/json
+
+{
+    "descripcion": "Esta petición va a fallar porque no tiene título"
+}
+
+###
+
+### 6. PROBAR ERROR 400 - Enviar tipo de dato inválido en PUT (completada como texto)
+PUT http://localhost:3000/api/tareas/1
+Content-Type: application/json
+
+{
+    "completada": "no lo se"
+}
+
+###
+
+### 7. PROBAR ERROR 404 - Intentar buscar o modificar un ID que no existe
+GET http://localhost:3000/api/tareas/9999
